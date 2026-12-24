@@ -5,6 +5,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.itbs.energieservice.Pompe;
+import tn.itbs.energieservice.dtos.PompeDto;
 import tn.itbs.energieservice.services.PompeService;
 
 @RestController
@@ -20,8 +21,26 @@ public class PompeController {
         return ResponseEntity.ok("Pompe ajoutée");
     }
 
+
     @GetMapping
-    public List<Pompe> consulter() {
+    public List<PompeDto> consulter() {
         return pompeService.consulter();
+    }
+
+    @GetMapping("/{id}")
+    public PompeDto consulterParId(@PathVariable Long id) {
+        return pompeService.consulterParId(id);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<String> update(@PathVariable Long id, @RequestBody Pompe pompe) {
+        pompeService.update(id, pompe);
+        return ResponseEntity.ok("Pompe modifiée");
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> supprimer(@PathVariable Long id) {
+        pompeService.supprimer(id);
+        return ResponseEntity.ok("Pompe supprimée");
     }
 }
