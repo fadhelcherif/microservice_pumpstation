@@ -21,6 +21,11 @@ public class PompeController {
         return ResponseEntity.ok("Pompe ajoutée");
     }
 
+    @GetMapping("/{id}/disponibilite")
+    public Boolean verifierDisponibilite(@PathVariable Long id) {
+        return pompeService.verifierDisponibilite(id);
+    }
+
 
     @GetMapping
     public List<PompeDto> consulter() {

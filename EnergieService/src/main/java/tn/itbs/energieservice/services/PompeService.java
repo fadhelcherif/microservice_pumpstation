@@ -2,10 +2,12 @@ package tn.itbs.energieservice.services;
 
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 import tn.itbs.energieservice.Pompe;
+import tn.itbs.energieservice.StatutPompe;
 import tn.itbs.energieservice.dtos.PompeDto;
 import tn.itbs.energieservice.repositories.PompeRepository;
 
@@ -14,6 +16,8 @@ public class PompeService {
 
     @Autowired
     private PompeRepository pompeRepository;
+    @Value("${energie.puissance-max}")
+    private Double puissanceMax;
 
     public void ajouter(Pompe pompe) {
         pompeRepository.save(pompe);
@@ -42,5 +46,16 @@ public class PompeService {
     private Pompe chercher(Long id) {
         return pompeRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Pompe introuvable"));
+    }
+    
+    public Boolean verifierDisponibilite(Long id) {
+        Pompe pompe = chercher(id);
+        double total = pompe.getPuissance();
+        for (Pompe p : pompeRepository.findByStatut(StatutPompe.EN_MARCHE)) {
+            if (!p.getId().equals(id)) {
+                total += p.getPuissance();
+            }
+        }
+        return total <= puissanceMax;
     }
 }
