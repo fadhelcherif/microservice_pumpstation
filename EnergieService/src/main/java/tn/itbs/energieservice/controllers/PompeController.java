@@ -15,6 +15,10 @@ public class PompeController {
     @Autowired
     private PompeService pompeService;
 
+    @PutMapping("/{id}/demarrer")
+    public Boolean demarrer(@PathVariable Long id) {
+        return pompeService.demarrer(id);
+    }
     @PostMapping
     public ResponseEntity<String> ajouter(@RequestBody Pompe pompe) {
         pompeService.ajouter(pompe);

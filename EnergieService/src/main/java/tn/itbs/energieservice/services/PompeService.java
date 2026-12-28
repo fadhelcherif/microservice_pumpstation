@@ -19,6 +19,16 @@ public class PompeService {
     @Value("${energie.puissance-max}")
     private Double puissanceMax;
 
+    public Boolean demarrer(Long id) {
+        if (!verifierDisponibilite(id)) {
+            return false;
+        }
+        Pompe pompe = chercher(id);
+        pompe.setStatut(StatutPompe.EN_MARCHE);
+        pompeRepository.save(pompe);
+        return true;
+    }
+
     public void ajouter(Pompe pompe) {
         pompeRepository.save(pompe);
     }
