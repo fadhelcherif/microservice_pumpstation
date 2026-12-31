@@ -18,7 +18,8 @@ public class Alerte {
     @Column(name = "puissance_mesuree")
     private Double puissanceMesuree;
 
-    private Boolean active;
+    @Column(name = "event_id", unique = true)
+    private String eventId;
 
     @Column(name = "date_alerte")
     private LocalDateTime dateAlerte;

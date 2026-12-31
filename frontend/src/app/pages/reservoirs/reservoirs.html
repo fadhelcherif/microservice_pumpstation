@@ -1,0 +1,66 @@
+<h2>Réservoirs</h2>
+
+@if (erreur()) {
+  <p class="erreur">{{ erreur() }}</p>
+}
+@if (message()) {
+  <p class="message">{{ message() }}</p>
+}
+
+<form #formulaire="ngForm" (ngSubmit)="enregistrer()">
+  <label>
+    Nom
+    <input name="nom" [(ngModel)]="nom" required pattern=".*\S.*" />
+  </label>
+  <label>
+    Capacité totale
+    <input name="capaciteTotale" type="number" min="0" step="any" [(ngModel)]="capaciteTotale" required />
+  </label>
+  <label>
+    Volume actuel
+    <input name="volumeActuel" type="number" min="0" step="any" [(ngModel)]="volumeActuel" required />
+  </label>
+  <label>
+    Localisation
+    <input name="localisation" [(ngModel)]="localisation" required pattern=".*\S.*" />
+  </label>
+  <button type="submit" [disabled]="formulaire.invalid">
+    {{ idModifie() === null ? 'Ajouter' : 'Enregistrer' }}
+  </button>
+  @if (idModifie() !== null) {
+    <button type="button" (click)="annuler()">Annuler</button>
+  }
+</form>
+<p class="aide">Tous les champs sont obligatoires, sans nombres négatifs.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Nom</th>
+      <th>Localisation</th>
+      <th>Capacité totale</th>
+      <th>Volume actuel</th>
+      <th>Remplissage</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (reservoir of reservoirs(); track reservoir.id) {
+      <tr>
+        <td>{{ reservoir.nom }}</td>
+        <td>{{ reservoir.localisation }}</td>
+        <td>{{ reservoir.capaciteTotale }}</td>
+        <td>{{ reservoir.volumeActuel }}</td>
+        <td>{{ niveau(reservoir) }} %</td>
+        <td>
+          <button (click)="modifier(reservoir)">Modifier</button>
+          <button (click)="supprimer(reservoir)">Supprimer</button>
+        </td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="6">Aucun réservoir à afficher.</td>
+      </tr>
+    }
+  </tbody>
+</table>

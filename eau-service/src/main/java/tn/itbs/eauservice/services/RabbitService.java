@@ -20,10 +20,14 @@ public class RabbitService {
         if (evt.getPuissanceMesuree() > 1000) {
             throw new IllegalArgumentException("Mesure impossible");
         }
+        if (alerteRepository.existsByEventId(evt.getEventId())) {
+            System.out.println("Alerte deja traitee : " + evt.getEventId());
+            return;
+        }
         Alerte a = new Alerte();
         a.setPompeId(evt.getPompeId());
         a.setPuissanceMesuree(evt.getPuissanceMesuree());
-        a.setActive(true);
+        a.setEventId(evt.getEventId());
         a.setDateAlerte(LocalDateTime.now());
         alerteRepository.save(a);
     }

@@ -13,6 +13,7 @@ import tn.itbs.energieservice.repositories.PompeRepository;
 import java.time.LocalDateTime;
 import java.util.List;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
+import java.util.UUID;
 
 @Service
 public class ConsommationService {
@@ -31,8 +32,7 @@ public class ConsommationService {
         consommation.setDateMesure(LocalDateTime.now());
         consommationRepository.save(consommation);
         if (consommation.getPuissanceMesuree() > pompe.getPuissance()) {
-            SurconsommationEvt evt = new SurconsommationEvt(pompe.getId(), consommation.getPuissanceMesuree(), pompe.getPuissance());
-            rabbitTemplate.convertAndSend("pompage.exchange", "surconsommation.key", evt);
+            SurconsommationEvt evt = new SurconsommationEvt(UUID.randomUUID().toString(), 1, pompe.getId(), consommation.getPuissanceMesuree(), pompe.getPuissance());            rabbitTemplate.convertAndSend("pompage.exchange", "surconsommation.key", evt);
             return true;
         }
         return false;    }

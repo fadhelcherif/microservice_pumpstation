@@ -9,6 +9,9 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class SurconsommationEvt {
 
+
+    private String eventId;
+    private Integer version;
     private Long pompeId;
     private Double puissanceMesuree;
     private Double puissanceNormale;

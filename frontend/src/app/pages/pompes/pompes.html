@@ -1,0 +1,57 @@
+<h2>Pompes</h2>
+
+@if (erreur()) {
+  <p class="erreur">{{ erreur() }}</p>
+}
+@if (message()) {
+  <p class="message">{{ message() }}</p>
+}
+
+<form #formulaire="ngForm" (ngSubmit)="enregistrer()">
+  <label>
+    Nom
+    <input name="nom" [(ngModel)]="nom" required pattern=".*\S.*" />
+  </label>
+  <label>
+    Puissance (kW)
+    <input name="puissance" type="number" min="0" step="any" [(ngModel)]="puissance" required />
+  </label>
+  <button type="submit" [disabled]="formulaire.invalid">
+    {{ idModifie() === null ? 'Ajouter' : 'Enregistrer' }}
+  </button>
+  @if (idModifie() !== null) {
+    <button type="button" (click)="annuler()">Annuler</button>
+  }
+</form>
+<p class="aide">Tous les champs sont obligatoires, sans nombres négatifs.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Nom</th>
+      <th>Puissance (kW)</th>
+      <th>Statut</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (pompe of pompes(); track pompe.id) {
+      <tr>
+        <td>{{ pompe.nom }}</td>
+        <td>{{ pompe.puissance }}</td>
+        <td>{{ pompe.statut === 'EN_MARCHE' ? 'En marche' : 'Arrêtée' }}</td>
+        <td>
+          <button (click)="modifier(pompe)">Modifier</button>
+          <button (click)="supprimer(pompe)">Supprimer</button>
+          @if (pompe.statut === 'EN_MARCHE') {
+            <button (click)="arreter(pompe)">Arrêter</button>
+          }
+        </td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="4">Aucune pompe à afficher.</td>
+      </tr>
+    }
+  </tbody>
+</table>

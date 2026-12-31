@@ -1,0 +1,30 @@
+<h2>Alertes</h2>
+
+@if (erreur()) {
+  <p class="erreur">{{ erreur() }}</p>
+}
+
+<button (click)="consulter()">Actualiser</button>
+
+<table>
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Pompe</th>
+      <th>Puissance mesurée (kW)</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (alerte of alertes(); track alerte.id) {
+      <tr>
+        <td>{{ alerte.dateAlerte | date: 'dd/MM/yyyy HH:mm' }}</td>
+        <td>{{ nomPompe(alerte.pompeId) }}</td>
+        <td>{{ alerte.puissanceMesuree }}</td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="3">Aucune alerte à afficher.</td>
+      </tr>
+    }
+  </tbody>
+</table>

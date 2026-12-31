@@ -1,0 +1,58 @@
+<h2>Démarrages</h2>
+
+@if (erreur()) {
+  <p class="erreur">{{ erreur() }}</p>
+}
+
+<form #formulaire="ngForm" (ngSubmit)="ajouter()">
+  <label>
+    Pompe
+    <select name="pompeId" [(ngModel)]="pompeId" required>
+      @for (pompe of pompes(); track pompe.id) {
+        <option [ngValue]="pompe.id">{{ pompe.nom }}</option>
+      }
+    </select>
+  </label>
+  <label>
+    Réservoir
+    <select name="reservoirId" [(ngModel)]="reservoirId" required>
+      @for (reservoir of reservoirs(); track reservoir.id) {
+        <option [ngValue]="reservoir.id">{{ reservoir.nom }}</option>
+      }
+    </select>
+  </label>
+  <button type="submit" [disabled]="formulaire.invalid">Démarrer</button>
+</form>
+<p class="aide">Choisissez une pompe et un réservoir.</p>
+
+@if (decision(); as d) {
+  <p [class]="d.statut === 'ACCEPTEE' ? 'message' : 'erreur'">{{ d.statut }} : {{ d.raison }}</p>
+}
+
+<h3>Historique</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Pompe</th>
+      <th>Réservoir</th>
+      <th>Décision</th>
+      <th>Raison</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (demarrage of demarrages(); track demarrage.id) {
+      <tr>
+        <td>{{ demarrage.dateDecision | date: 'dd/MM/yyyy HH:mm' }}</td>
+        <td>{{ nomPompe(demarrage.pompeId) }}</td>
+        <td>{{ nomReservoir(demarrage.reservoirId) }}</td>
+        <td>{{ demarrage.statut }}</td>
+        <td>{{ demarrage.raison }}</td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="5">Aucun démarrage à afficher.</td>
+      </tr>
+    }
+  </tbody>
+</table>

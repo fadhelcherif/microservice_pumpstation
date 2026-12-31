@@ -1,0 +1,64 @@
+<h2>Débits</h2>
+
+@if (erreur()) {
+  <p class="erreur">{{ erreur() }}</p>
+}
+@if (message()) {
+  <p class="message">{{ message() }}</p>
+}
+
+<form #formulaire="ngForm" (ngSubmit)="ajouter()">
+  <label>
+    Pompe
+    <select name="pompeId" [(ngModel)]="pompeId" required>
+      @for (pompe of pompes(); track pompe.id) {
+        <option [ngValue]="pompe.id">{{ pompe.nom }}</option>
+      }
+    </select>
+  </label>
+  <label>
+    Débit
+    <input name="debit" type="number" min="0" step="any" [(ngModel)]="debit" required />
+  </label>
+  <label>
+    Unité
+    <input name="unite" [(ngModel)]="unite" required pattern=".*\S.*" />
+  </label>
+  <button type="submit" [disabled]="formulaire.invalid">Ajouter</button>
+</form>
+<p class="aide">Tous les champs sont obligatoires, sans nombres négatifs.</p>
+
+<label>
+  Filtrer par pompe
+  <select [ngModel]="filtre()" (ngModelChange)="filtrer($event)">
+    <option [ngValue]="null">Toutes les pompes</option>
+    @for (pompe of pompes(); track pompe.id) {
+      <option [ngValue]="pompe.id">{{ pompe.nom }}</option>
+    }
+  </select>
+</label>
+
+<table>
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Pompe</th>
+      <th>Débit</th>
+      <th>Unité</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (mesure of debits(); track mesure.id) {
+      <tr>
+        <td>{{ mesure.dateMesure | date: 'dd/MM/yyyy HH:mm' }}</td>
+        <td>{{ nomPompe(mesure.pompeId) }}</td>
+        <td>{{ mesure.debit }}</td>
+        <td>{{ mesure.unite }}</td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="4">Aucun débit à afficher.</td>
+      </tr>
+    }
+  </tbody>
+</table>
